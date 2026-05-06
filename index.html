@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hybrid Artist Studio - Emergency Mode</title>
+    <style>
+        body { background: #0f172a; color: #38bdf8; font-family: sans-serif; margin: 0; padding: 0; }
+        .container { display: flex; flex-direction: column; height: 100vh; }
+        
+        /* The Header */
+        .header { padding: 10px 20px; background: #1e293b; border-bottom: 1px solid #334155; font-weight: bold; }
+        
+        /* The Input Area */
+        #editor {
+            flex: 1;
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 20px;
+            font-family: 'Consolas', monospace;
+            font-size: 18px;
+            border: none;
+            outline: none;
+            resize: none;
+        }
+
+        /* The Terminal */
+        #console {
+            height: 150px;
+            background: #020617;
+            color: #10b981;
+            padding: 15px;
+            border-top: 2px solid #334155;
+            overflow-y: auto;
+            font-size: 14px;
+        }
+
+        .run-bar { padding: 10px; background: #1e293b; text-align: right; }
+        button { 
+            background: #38bdf8; color: #0f172a; border: none; 
+            padding: 10px 25px; border-radius: 4px; cursor: pointer; font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">HYBRID ARTIST STUDIO v1.0 (OFFLINE)</div>
+    
+    <textarea id="editor" placeholder="Type your JavaScript here...">console.log("Hello Orlando! The studio is now manual.");</textarea>
+    
+    <div class="run-bar">
+        <button onclick="execute()">▶ RUN CODE</button>
+    </div>
+
+    <div id="console">> Terminal Ready...</div>
+</div>
+
+<script>
+    function execute() {
+        const code = document.getElementById('editor').value;
+        const logArea = document.getElementById('console');
+        
+        // Custom log function
+        const log = (msg) => {
+            logArea.innerHTML += `<br>> ${msg}`;
+            logArea.scrollTop = logArea.scrollHeight;
+        };
+
+        log("Running...");
+        
+        try {
+            // Temporary redirect of console.log
+            const oldLog = console.log;
+            console.log = log;
+            eval(code);
+            console.log = oldLog;
+        } catch (e) {
+            log("ERROR: " + e.message);
+        }
+    }
+</script>
+
+</body>
+</html>
